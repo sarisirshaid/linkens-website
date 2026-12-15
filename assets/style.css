@@ -90,3 +90,13 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.8rem, 3.
 }
 
 .brand span { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 500; font-size: .95rem; color: var(--muted); margin-left: .2rem; }
+
+/* Linkens GRC */
+.grc { background: var(--navy); color: #d6e0ea; }
+.grc h2 { color: #fff; }
+.grc .eyebrow { color: var(--gold); }
+.grc .split p { color: #d6e0ea; }
+.grc-tag { font-weight: 600; color: var(--gold) !important; }
+.checklist { list-style: none; padding: 0; margin: 0 0 2rem; }
+.checklist li { padding-left: 1.8rem; position: relative; margin-bottom: .6rem; }
+.checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
