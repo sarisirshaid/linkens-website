@@ -6,7 +6,6 @@
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var elN = document.getElementById('r-n'), elC = document.getElementById('r-count'), elL = document.getElementById('r-last');
 
   var cell = 9, dpr, W, H, cols, rows, total, sieve, coords;
   var n = 1, count = 0, lastPrime = 0, raf = null;
@@ -61,16 +60,13 @@
   function frame() {
     var batch = Math.max(30, Math.floor(n / 25));
     for (var i = 0; i < batch && n <= total; i++, n++) plot(n);
-    elN.textContent = (n - 1).toLocaleString();
-    elC.textContent = count.toLocaleString();
-    elL.textContent = lastPrime ? lastPrime.toLocaleString() : '-';
     if (n <= total) raf = requestAnimationFrame(frame);
   }
 
   function start() {
     if (raf) cancelAnimationFrame(raf);
     setup();
-    if (reduce) { while (n <= total) plot(n++); elN.textContent = total.toLocaleString(); elC.textContent = count.toLocaleString(); elL.textContent = lastPrime.toLocaleString(); }
+    if (reduce) { while (n <= total) plot(n++); }
     else raf = requestAnimationFrame(frame);
   }
 
