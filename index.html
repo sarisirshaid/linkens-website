@@ -5,119 +5,108 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Linkens Consulting | Information Security &amp; Compliance</title>
   <meta name="description" content="Linkens Consulting is an IT consulting company focused on information security and compliance.">
+  <meta name="theme-color" content="#07080d">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/monoton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a href="#home" class="brand"><img src="assets/logo.png" alt="Linkens Consulting, Ltd." width="160" height="48"></a>
+      <a href="#home" class="brand"><img src="assets/logo-dark.png" alt="Linkens Consulting, Ltd." width="133" height="40"></a>
       <nav aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#grc">Linkens GRC</a>
-        <a href="#contact" class="btn btn-small">Contact</a>
+        <a href="#about">about</a>
+        <a href="#services">services</a>
+        <a href="#grc">grc</a>
+        <a href="#contact" class="nav-cta">contact</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section id="home" class="hero">
-      <div class="container">
-        <p class="eyebrow">IT Consulting &middot; Information Security &middot; Compliance</p>
-        <h1>Secure, compliant and ready for what's next.</h1>
-        <p class="lead">Linkens Consulting helps organizations protect their information, manage risk and meet the security and compliance standards their customers and regulators expect.</p>
+      <canvas id="primes" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <p class="kicker"><span class="dot"></span>information security &amp; compliance</p>
+        <h1 class="display">Secure<br>by design</h1>
+        <p class="lead">We help organizations protect their information, manage risk and meet the standards their customers and regulators expect.</p>
         <div class="actions">
-          <a href="#contact" class="btn">Get in touch</a>
-          <a href="#services" class="btn btn-ghost">Our services</a>
+          <a href="#contact" class="btn">get in touch</a>
+          <a href="#services" class="btn btn-ghost">our services</a>
         </div>
+      </div>
+      <div class="readout container" aria-hidden="true">
+        <span>n = <b id="r-n">0</b></span>
+        <span>primes = <b id="r-count">0</b></span>
+        <span>last prime = <b id="r-last">-</b></span>
       </div>
     </section>
 
     <section id="about" class="section">
-      <div class="container split">
+      <div class="container grid-2">
         <div>
-          <p class="eyebrow">About us</p>
-          <h2>Who we are</h2>
+          <p class="label">01 // about</p>
+          <h2 class="display">Who we are</h2>
         </div>
-        <div>
+        <div class="prose">
           <p>Linkens Consulting is an IT consulting company specializing in information security and compliance. We work alongside your team to understand how your business runs, where your risks are, and what it takes to protect your data and systems.</p>
           <p>Our approach is practical: clear advice, plain-language reporting and solutions that fit your size and budget, so security and compliance support your business instead of slowing it down.</p>
         </div>
       </div>
     </section>
 
-    <section id="services" class="section alt">
+    <section id="services" class="section">
       <div class="container">
-        <p class="eyebrow">What we do</p>
-        <h2>Services</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>Security assessments</h3>
-            <p>Independent reviews of your systems, processes and controls to find gaps and prioritize what to fix first.</p>
-          </article>
-          <article class="card">
-            <h3>Compliance readiness</h3>
-            <p>Guidance to prepare for and maintain standards and regulations such as ISO/IEC 27001, SOC 2 and data protection laws.</p>
-          </article>
-          <article class="card">
-            <h3>Risk management</h3>
-            <p>Identify, assess and track information security risks so leadership can make informed decisions.</p>
-          </article>
-          <article class="card">
-            <h3>Policies &amp; governance</h3>
-            <p>Clear, workable security policies, procedures and governance structures tailored to your organization.</p>
-          </article>
-          <article class="card">
-            <h3>Security advisory</h3>
-            <p>Ongoing expert support for your team, from security strategy and roadmaps to vendor and project reviews.</p>
-          </article>
-          <article class="card">
-            <h3>Awareness training</h3>
-            <p>Practical training that helps your people recognize threats and handle information safely.</p>
-          </article>
-        </div>
+        <p class="label">02 // services</p>
+        <h2 class="display">What we do</h2>
+        <ol class="services">
+          <li><span class="idx">02</span><h3>Security assessments</h3><p>Independent reviews of your systems, processes and controls to find gaps and prioritize what to fix first.</p></li>
+          <li><span class="idx">03</span><h3>Compliance readiness</h3><p>Prepare for and maintain standards and regulations such as ISO/IEC 27001, SOC 2 and data protection laws.</p></li>
+          <li><span class="idx">05</span><h3>Risk management</h3><p>Identify, assess and track information security risks so leadership can make informed decisions.</p></li>
+          <li><span class="idx">07</span><h3>Policies &amp; governance</h3><p>Clear, workable security policies, procedures and governance structures tailored to your organization.</p></li>
+          <li><span class="idx">11</span><h3>Security advisory</h3><p>Ongoing expert support for your team, from security strategy and roadmaps to vendor and project reviews.</p></li>
+          <li><span class="idx">13</span><h3>Awareness training</h3><p>Practical training that helps your people recognize threats and handle information safely.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section id="grc" class="section grc">
-      <div class="container split">
+    <section id="grc" class="section">
+      <div class="container grid-2">
         <div>
-          <p class="eyebrow">Coming soon</p>
-          <h2>Linkens GRC</h2>
-          <p class="grc-tag">Compliance automation platform</p>
+          <p class="label">03 // product <span class="badge">coming soon</span></p>
+          <h2 class="display">Linkens GRC</h2>
+          <p class="sub">compliance automation platform</p>
         </div>
-        <div>
-          <p>Linkens GRC is our upcoming governance, risk and compliance platform. It's designed to take the manual work out of getting and staying compliant, so your team can spend less time on spreadsheets and more time on security.</p>
+        <div class="prose">
+          <p>Linkens GRC is our upcoming governance, risk and compliance platform. It's designed to take the manual work out of getting and staying compliant, so your team spends less time on spreadsheets and more time on security.</p>
           <ul class="checklist">
             <li>Continuous monitoring of your security controls</li>
             <li>Automated evidence collection for audits</li>
-            <li>Support for frameworks such as ISO/IEC 27001, SOC 2 and GDPR</li>
-            <li>Policy management, risk register and vendor reviews in one place</li>
-            <li>Clear dashboards that show your audit readiness at a glance</li>
+            <li>Frameworks such as ISO/IEC 27001, SOC 2 and GDPR</li>
+            <li>Policies, risk register and vendor reviews in one place</li>
+            <li>Dashboards that show audit readiness at a glance</li>
           </ul>
-          <a class="btn" href="mailto:info@linkens.co?subject=Linkens%20GRC%20early%20access">Join the early access list</a>
+          <a class="btn" href="mailto:info@linkens.co?subject=Linkens%20GRC%20early%20access">join early access</a>
         </div>
       </div>
     </section>
 
     <section id="contact" class="section contact">
       <div class="container">
-        <p class="eyebrow">Contact</p>
-        <h2>Let's talk</h2>
-        <p class="lead">Want to strengthen your security or get ready for an audit? Send us an email and we'll get back to you soon.</p>
-        <a class="btn" href="mailto:info@linkens.co">info@linkens.co</a>
+        <p class="label">04 // contact</p>
+        <h2 class="display">Let's talk</h2>
+        <p class="terminal"><span class="prompt">$</span> mail <a href="mailto:info@linkens.co">info@linkens.co</a><span class="caret"></span></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <span id="year">2026</span> Linkens Consulting, Ltd. All rights reserved.</p>
+      <p>&copy; <span id="year">2026</span> Linkens Consulting, Ltd.</p>
       <p><a href="mailto:info@linkens.co">info@linkens.co</a></p>
     </div>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="assets/primes.js" defer></script>
 </body>
 </html>
