@@ -71,7 +71,9 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.8rem, 3.
 .split { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
 .split p { color: var(--muted); margin-top: 0; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 .card { background: #fff; border: 1px solid #e6eaef; border-radius: var(--radius); padding: 1.8rem; }
 .card h3 { margin: 0 0 .5rem; color: var(--navy); }
 .card p { margin: 0; color: var(--muted); }
