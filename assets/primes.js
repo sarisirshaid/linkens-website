@@ -77,3 +77,23 @@
   });
   start();
 })();
+
+// Email links: still open the mail app, and also copy the address with a small "copied" note,
+// because mailto: does nothing on computers with no mail app set up.
+(function () {
+  var toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  var timer;
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var email = a.getAttribute('href').slice(7).split('?')[0];
+      var show = function () {
+        toast.textContent = email + ' copied to clipboard';
+        toast.classList.add('show');
+        clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(show, function () {});
+    });
+  });
+})();
